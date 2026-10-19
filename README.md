@@ -1,110 +1,126 @@
 # Design Atlas
 
-A local architectural content demo with fifteen fictional projects and one Sample RAG project. The fictional projects use AI-generated images; the Sample RAG photograph has a subtle local colour adjustment.
+Design Atlas is a content management system (CMS) for architectural projects, with AI search over published content. It brings content authoring, media management, draft review, and publication into one application, then helps visitors discover relevant work through natural-language questions and cited answers.
 
-## Seed the local demo
+## What the app does
 
-On a fresh checkout, run `make setup-env` first. Then run `make seed-db` and `make run`. Seeding **resets the configured local database**, loads the single person in `backend/team.json`, and uploads all sixteen tasks through the normal loader API. Each folder in `devtools/db_populate/` owns its Python metadata and image/text files. Generated-image prompts are recorded in `devtools/db_populate/image-prompts.json`.
+- **Create and edit project content:** use the Content loader to assemble task pages from ordered text, image, and video blocks, with project details and contributor credits.
+- **Manage the publishing workflow:** save Drafts, reopen unfinished work, Preview changes, and publish new content or edits to existing Production Tasks. Draft Media stays separate from published media until publication.
+- **Browse published work:** explore a visual Home Work Grid and open individual task pages. Cards support images, animated GIFs, and video thumbnails with reduced-motion posters.
+- **Search with AI:** ask questions about indexed content through Home Chat. The retrieval augmented generation (RAG) prototype uses Azure AI Search and optional Azure OpenAI generation to return answers with source citations and matching published work.
+- **Search without Azure:** Keyword Retrieval searches published content locally and can serve as a fallback when Azure is unavailable.
 
-The default local loader password is `atlas-demo`; set `LOADER_PASSWORD` to override it. New deployments use `design-atlas` / `design-atlas-dev` folders and `design-atlas.sqlite3`. Existing local Azure settings in `.env` continue to select your current index.
+The public demo contains fifteen fictional architectural projects and one Sample RAG project. The fictional projects use AI-generated images; the Sample RAG photograph has a subtle local colour adjustment.
 
-Sample RAG retains project `9999`, task `0`, and uses the existing Azure AI Search index. Seeding does not create or update that index. Azure-returned source attributions are retained. Azure access still requires your private local environment and approved preflight configuration.
+## Technical overview
 
-Local `.env`, databases, runtime media in `shared/`, and workspace artifacts are excluded from source control. Publish this sanitised working tree to a **fresh repository**; the old Git history is not sanitised. Remote deployment is optional: set `DESIGN_ATLAS_SERVER` or pass `-ComputerName` to the relevant script before using server commands. Server and share names in the documentation are placeholders.
+| Area | Implementation |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite |
+| Backend | Python, Flask, SQLAlchemy, Flask-Migrate |
+| Persistence | SQLite for local development; structured project, task, and content-block records |
+| Editorial workflow | JSON Draft snapshots, staged media, and atomic publication into the published content model |
+| AI search | Azure AI Search, optional Azure OpenAI answer generation, source citations, and Keyword Retrieval Fallback |
+| Media | Pillow image processing and FFmpeg video encoding and poster generation |
+| Verification | pytest, Vitest, React Testing Library, and Playwright |
+| Deployment | PowerShell automation for Windows IIS, versioned releases, and rollback |
 
----
+The CMS is the core application; AI search builds on its published content model. Indexing uses task content and media captions rather than a separate set of project summaries. Publishing content and refreshing the Azure index are separate operations.
 
-## Installation
+For implementation details, see the [RAG architecture walkthrough](docs/architecture/rag-walkthrough.md) and [architecture decisions](docs/adr/).
 
-### Environment
+## Run locally
 
-Manage the environment with UV. Run this PS command:
+The supplied setup and launcher scripts target Windows and PowerShell. You need Git, Node.js with npm, GNU Make for the `make` commands, and [uv](https://github.com/astral-sh/uv) for the Python environment. The project requires Python 3.13 or newer; the backend setup script targets Python 3.13.
 
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+### 1. Install dependencies
 
-Alternatively, download UV .exe files from the official [Github](https://github.com/astral-sh/uv/releases) repo.
-
-### Deployment
-
-Run remote deployment from this machine:
-
-```powershell
-make deploy
-```
-
-The remote installer deploys to `YOUR_SERVER`, creates a timestamped release under `C:\inetpub\sites\<TARGET_FOLDER>\releases\`, creates a release-local `.venv`, updates the `current` junction, preserves `shared\`, and configures IIS.
-
-### Video thumbnails
-
-`make deploy-dev`, `make deploy-prod`, and their seeded variants automatically
-run `scripts/ensure_ffmpeg.ps1` on the target server before migrations or the
-release switch. It reuses a working installation, or downloads the pinned Gyan
-Windows essentials package on the deployment workstation, verifies its SHA256,
-and copies it through the existing PowerShell remoting session. The server
-verifies the checksum again and installs it under `%ProgramFiles%\DesignAtlas\ffmpeg`. Existing compatible
-installations are retained; upgrades to the pinned package are deliberate edits
-to the version, URL, and checksum in `scripts/ffmpeg-package.json`.
-
-Provisioning verifies actual H.264 and WebP encoding, adds the binary directory
-to machine PATH once, and passes its absolute path and PATH explicitly into IIS.
-The normal deployment app-pool restart applies these settings without a server
-reboot. Rollback retains the same FFmpeg configuration. A download, checksum,
-or encoder failure stops deployment before the active release changes.
-The installer extracts only `ffmpeg.exe` and package licence/readme files directly
-into a new installation directory, avoiding package moves and unused ffprobe/ffplay
-executables. Transient Windows file-sharing locks are retried during cleanup.
-A locked temporary folder produces a cleanup warning instead of hiding the
-installation result. Existing FFmpeg processes are not stopped.
-
-The deployment account needs administrator rights on the server. Only the
-deployment workstation needs HTTPS access to
-[the Gyan build host](https://www.gyan.dev/ffmpeg/builds/), a Windows build provider
-[linked by FFmpeg](https://ffmpeg.org/download.html). For offline provisioning,
-run the script on the server with `-ArchivePath` pointing to the exact pinned ZIP;
-it still verifies the checksum. The next deployment will reuse that installation.
-Alternatively, set `$env:FFMPEG_ARCHIVE_PATH` to a local pinned ZIP before running
-`make deploy-dev`, `make deploy-prod`, or `make deploy-all`. Direct calls to
-`scripts/remote_install.ps1` also accept `-FfmpegArchivePath <local-zip>`.
-Neither route requires server internet access; checksum validation remains mandatory.
-
-To check an already deployed server without installing or changing PATH:
+From the repository root:
 
 ```powershell
-Invoke-Command -ComputerName YOUR_SERVER -ScriptBlock {
-    & 'C:\inetpub\sites\design-atlas-dev\current\scripts\ensure_ffmpeg.ps1' -CheckOnly
-}
+make setup-env
 ```
 
-Use `design-atlas` instead of `design-atlas-dev` for the production site's script. Both sites
-currently deploy to YOUR_SERVER and can share the machine installation. The scripts
-are retained in releases after the first deployment with this change.
-For isolated local checks, use `-InstallRoot <test-directory> -PathScope Process`;
-this does not persist machine PATH. `FFMPEG_BINARY` can still select a compatible
-existing executable explicitly. The IIS identity needs permission to execute it
-and write temporary files and Draft Media.
+If Make is unavailable, run the equivalent scripts:
 
-Thumbnail uploads accept MP4, MOV, and WebM files up to 100 MiB. Saving a Draft
-encodes once to silent H.264 MP4 and generates a WebP poster. Publication and
-Preview reuse the prepared media. Clips retain their duration; the loader
-recommends 20 seconds. Encoding uses a centered 4:3 crop, no upscaling, a maximum
-640 x 480 frame and 24 fps, CRF 28, and an 800 kb/s bitrate ceiling with a
-1,600 kb buffer. Roughly 2 MB per 20 seconds is a target, not a fixed file-size
-promise. Fast-start metadata allows playback before the whole file downloads.
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup_uv.ps1 -IncludeDevDependencies
+powershell -ExecutionPolicy Bypass -File scripts/setup_vite.ps1
+```
 
-The encoder has a 90-second timeout plus 10 seconds for poster generation,
-within the deployment scripts' 120-second IIS request timeout. Long or complex
-uploads may need a shorter clip; an encoding failure leaves the saved thumbnail
-unchanged. IIS permits 200 MiB per request, including all other uploaded media.
+### 2. Configure the local demo
 
-Cards fetch video only while visible, detach offscreen sources to stop buffering,
-and show posters when motion is reduced or autoplay is unavailable. Production
-`thumbnailUrl` remains the poster URL for videos; `thumbnailVideoUrl` is optional.
-GIF uploads retain their frames and timing and loop indefinitely, without WebP
-conversion. This applies to thumbnails and content images. GIF thumbnails include
-a separate PNG `thumbnailPosterUrl` for reduced-motion and offscreen display.
-Previously flattened GIFs must be uploaded again to restore animation.
+Create a `.env` file in the repository root. Azure credentials are not required to explore the CMS or use Keyword Retrieval:
 
-Run the real encoding tests with `FFMPEG_BINARY` configured:
-`uv run --with pytest pytest tests/backend/test_video_thumbnails.py`.
-The browser tests in `frontend/tests/e2e/video-thumbnails.spec.ts` exercise a
-48-card grid on desktop and mobile, using a small generated video fixture.
+```dotenv
+APP_ENV=development
+RAG_BACKEND=local
+RAG_AZURE_ENABLED=false
+RAG_GENERATION_ENABLED=false
+LOADER_PASSWORD=demo
+```
+
+The default loader password in `backend/config.py` is `demo`; `LOADER_PASSWORD` overrides it. The shared password gate is intended for the demo. Public hosting needs proper authentication and access controls.
+
+Local `.env` files, databases, runtime media, and workspace artifacts are excluded from source control. Keep credentials in your private environment.
+
+### 3. Load sample content and start the app
+
+**Seeding resets the configured local database.** Use a disposable local database before running:
+
+```powershell
+make seed-db
+make run
+```
+
+Open **http://127.0.0.1:5173**. The Flask backend runs at **http://127.0.0.1:5000**. The launcher starts both servers in separate terminals.
+
+Without Make, use:
+
+```powershell
+$env:APP_ENV='development'
+.venv\Scripts\python.exe -m devtools.db_populate.run_loader_web
+powershell -ExecutionPolicy Bypass -File scripts/run_local.ps1
+```
+
+Seeding loads the person in `backend/team.json` and all sixteen sample tasks through the normal loader API. Each folder in `devtools/db_populate/` owns its metadata and media. Image-generation prompts are recorded in `devtools/db_populate/image-prompts.json`.
+
+To explore the editorial workflow, open the Content loader, enter the configured password, and create a Draft or edit an existing Production Task.
+
+### Optional: enable Azure AI search
+
+Supply your own Azure resources and private environment configuration. Azure search requires an index and the repository's preflight configuration; generated answers additionally require an Azure OpenAI deployment. Seeding the demo does not create or update an Azure index, and cloning this repository does not provide access to any Azure account.
+
+See the [RAG demo runbook](docs/architecture/rag-demo-runbook.md), [index synchronisation runbook](docs/architecture/rag-sync-runbook.md), and [answer generation runbook](docs/architecture/rag-generation-runbook.md). Azure usage may incur charges. The Sample RAG task retains project `9999`, task `0`; Azure search results depend on the index you configure.
+
+## Tests
+
+Backend and script tests:
+
+```powershell
+make test
+```
+
+Frontend unit tests and production build:
+
+```powershell
+cd frontend
+npm run test
+npm run build
+```
+
+Playwright browser tests are available through `npm run test:e2e` from `frontend/`. Video encoding tests require a compatible FFmpeg installation; see the [video thumbnail guide](docs/video-thumbnails.md).
+
+## Optional Windows IIS deployment
+
+Deployment is separate from running the local demo. Configure your own server with `DESIGN_ATLAS_SERVER` or pass `-ComputerName` to the deployment script; server and share names in the documentation are placeholders.
+
+```powershell
+make deploy-dev
+# Or deploy to the production site:
+make deploy-prod
+```
+
+The installer creates a timestamped release with its own Python environment, preserves shared data, updates the `current` junction, and configures IIS. Development and production targets use `design-atlas-dev` and `design-atlas` folders. Deployment scripts also provision and verify FFmpeg before switching releases.
+
+See the [video thumbnail and FFmpeg guide](docs/video-thumbnails.md) for provisioning, offline installation, encoding limits, and media behaviour, and the [backup routine](docs/routines/backup.md) for shared-data backups.
