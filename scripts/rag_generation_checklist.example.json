@@ -1,0 +1,15 @@
+{
+  "resource_id": "/subscriptions/REPLACE/resourceGroups/REPLACE/providers/Microsoft.CognitiveServices/accounts/REPLACE",
+  "ledger_id": "REPLACE-with-one-shared-ledger-id",
+  "confirmed_at": "REPLACE-with-current-UTC-ISO-timestamp",
+  "period_start": "REPLACE-with-subscription-billing-period-start-UTC",
+  "period_end": "REPLACE-with-subscription-billing-period-end-UTC",
+  "input_usd_per_million": "REPLACE-with-verified-uncached-regional-rate",
+  "output_usd_per_million": "REPLACE-with-verified-regional-rate",
+  "vs_50_credit_confirmed": false,
+  "no_separately_billed_services": false,
+  "approved_llm_processing": false,
+  "single_budget_authority": false,
+  "prices_verified": false,
+  "billing_period_verified": false
+}

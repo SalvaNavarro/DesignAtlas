@@ -1,0 +1,610 @@
+.home-page {
+  width: 100%;
+  margin: 0;
+  padding: 0 8px 96px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.home-page .header--home {
+  margin-bottom: 8px;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 15px 10px;
+}
+
+.home-work-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.home-work-grid__sentinel {
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.home-work-grid__load-more {
+  display: flex;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  align-items: flex-end;
+  border-radius: 8px;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--color-surface-subtle);
+}
+
+.home-work-grid__load-more button {
+  width: fit-content;
+  border: 1px solid var(--atlas-black);
+  border-radius: 999px;
+  padding: 9px 22px;
+  color: var(--atlas-white);
+  background: var(--atlas-black);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-work-grid__load-more button:hover {
+  border-color: var(--color-accent);
+}
+
+.home-work-grid__load-more button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.home-work-grid__status-message {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.home-work-grid__work-card {
+  container-type: inline-size;
+  display: flex;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  align-items: flex-end;
+  border-radius: 8px;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--color-surface-subtle);
+}
+
+.home-work-grid__work-card-content {
+  display: grid;
+  flex: 0 1 67%;
+  width: 67%;
+  min-width: 67%;
+  max-width: 67%;
+  gap: 18px;
+}
+
+.home-work-grid__headline {
+  --home-work-headline-size: clamp(54px, 25cqw, 190px);
+  --home-work-latest-scale: 0.88;
+
+  display: grid;
+  width: 100%;
+  margin: 0 0 1rem;
+  color: var(--color-text);
+  font-size: var(--home-work-headline-size);
+  line-height: 0.84;
+}
+
+.home-work-grid__headline-word {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.home-work-grid__headline-word--latest {
+  font-weight: 300;
+  transform: scale(var(--home-work-latest-scale));
+  transform-origin: left bottom;
+}
+
+.home-work-grid__headline-word--work {
+  margin-top: -0.04em;
+  font-weight: 700;
+}
+
+.home-work-grid__controls {
+  min-width: 0;
+}
+
+.home-work-grid__filter {
+  min-width: 0;
+}
+
+.home-work-grid__filter-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.home-work-grid__filter-select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  border-radius: 0;
+  padding: 8px 28px 8px 0;
+  color: var(--color-text);
+  background: transparent;
+  font: inherit;
+  font-size: clamp(14px, 1.8cqw, 18px);
+  font-weight: 300;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.home-work-grid__filter-select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.home-work-card-link {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-work-card-link--disabled {
+  cursor: not-allowed;
+}
+
+.home-work-card-link--disabled .home-work-card {
+  opacity: 0.62;
+}
+
+.home-work-card-link:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.home-work-card {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+}
+
+.home-work-card__media,
+.home-work-card__media img,
+.home-work-card__media-fallback {
+  width: 100%;
+  height: 100%;
+}
+
+.home-work-card__media img {
+  display: block;
+  object-fit: cover;
+  transition:
+    transform 360ms ease,
+    filter 360ms ease;
+}
+
+.home-work-card-link:hover .home-work-card__media img,
+.home-work-card-link:focus-visible .home-work-card__media img {
+  filter: brightness(1.08);
+  transform: scale(1.035);
+}
+
+.home-work-card__media-fallback {
+  background:
+    linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.36) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(0deg, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.36) 50%, transparent calc(50% + 0.5px)),
+    var(--color-surface-subtle);
+}
+
+.home-work-card__scrim {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72));
+}
+
+.home-work-card__content {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  max-height: 100%;
+  gap: 5px;
+  padding: clamp(12px, 1.4vw, 18px);
+  box-sizing: border-box;
+  color: var(--atlas-white);
+}
+
+.home-work-card__title {
+  display: -webkit-box;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(14px, 1.25vw, 18px);
+  font-weight: 500;
+  line-height: 1.18;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.home-work-card__meta,
+.home-work-card__status {
+  margin: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(11px, 0.9vw, 12px);
+  font-weight: 300;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-work-card__status {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.home-work-card--skeleton {
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.home-work-card--skeleton::after,
+.home-work-card__skeleton-line::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: translateX(-100%);
+  animation: loading-sheen 1.6s ease-in-out infinite;
+}
+
+.home-work-card__skeleton-line {
+  position: relative;
+  width: 68%;
+  height: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.home-work-state-card {
+  display: flex;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 8px;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--color-surface-subtle);
+}
+
+.home-work-state-card h2 {
+  margin: 0 0 10px;
+  color: var(--color-text);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.home-work-state-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.home-work-state-card button {
+  width: fit-content;
+  margin-top: 22px;
+  border: 1px solid var(--atlas-black);
+  border-radius: 999px;
+  padding: 9px 22px;
+  color: var(--atlas-white);
+  background: var(--atlas-black);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-work-state-card button:hover {
+  border-color: var(--color-accent);
+}
+
+.home-work-state-card button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.task-card {
+  min-width: 0;
+  background: var(--color-background);
+}
+
+.task-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.task-card-link--disabled {
+  cursor: not-allowed;
+}
+
+.task-card-link--disabled .task-card {
+  opacity: 0.58;
+}
+
+.task-card-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 6px;
+}
+
+.task-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-surface-subtle);
+}
+
+.task-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.task-card__media-fallback {
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 0.5px), var(--color-rule) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(0deg, transparent calc(50% - 0.5px), var(--color-rule) 50%, transparent calc(50% + 0.5px)),
+    var(--color-surface-subtle);
+}
+
+.task-card__body {
+  padding-top: 14px;
+}
+
+.task-card__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 200;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.task-card__status {
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.task-card:focus-within,
+.task-card:hover {
+  border-top-color: var(--color-accent);
+}
+
+.task-card--loading .task-card__media,
+.task-card__title-placeholder {
+  position: relative;
+  overflow: hidden;
+}
+
+.task-card--loading .task-card__media::after,
+.task-card__title-placeholder::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: translateX(-100%);
+  animation: loading-sheen 1.6s ease-in-out infinite;
+}
+
+.task-card__title-placeholder {
+  width: 68%;
+  height: 18px;
+  background: var(--color-surface-subtle);
+}
+
+
+@keyframes loading-sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-work-card__media img {
+    transition: none;
+  }
+
+  .home-work-card-link:hover .home-work-card__media img,
+  .home-work-card-link:focus-visible .home-work-card__media img {
+    filter: none;
+    transform: none;
+  }
+
+  .home-work-card--skeleton::after,
+  .home-work-card__skeleton-line::after,
+  .task-card--loading .task-card__media::after,
+  .task-card__title-placeholder::after {
+    animation: none;
+  }
+}
+
+
+@media (max-width: 1100px) {
+  .home-work-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page {
+    padding: 0 8px 72px;
+  }
+
+  .task-grid {
+    gap: 36px;
+  }
+
+  .home-work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .home-work-grid__work-card {
+    grid-column: 1 / -1;
+    padding: 18px;
+  }
+
+  .home-work-card__scrim {
+    inset: 22% 0 0;
+  }
+}
+
+/* Keep the introduction within the same 4:3 footprint as the Task cards. */
+.home-work-grid__work-card {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  align-self: start;
+}
+
+.home-work-grid__work-card-content {
+  position: absolute;
+  inset: 8% auto 8% 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  min-width: 0;
+  max-width: 84%;
+}
+
+.home-work-grid__headline {
+  --home-work-headline-size: 22cqw;
+  width: max-content;
+  max-width: 100%;
+}
+
+/* Only Work determines the intrinsic width; Latest keeps its visual scale. */
+.home-work-grid__headline-word--latest {
+  width: 0;
+  max-width: none;
+}
+
+.home-work-grid__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.home-work-grid__filter-select,
+.home-chat-entry {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--atlas-black);
+  border-radius: 999px;
+  padding: 0.35em 0.8em;
+  background-color: var(--atlas-black);
+  color: var(--atlas-white);
+  font: inherit;
+  font-size: min(20px, 5.5cqw);
+  white-space: nowrap;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.home-work-grid__filter-select {
+  appearance: none;
+  padding-right: 2em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='white' d='m1 1 5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8em center;
+  background-size: 0.6em 0.4em;
+}
+
+.home-chat-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+  text-align: left;
+}
+
+.home-chat-entry__beta {
+  display: inline-block;
+  margin-left: 0.25em;
+  border-radius: 999px;
+  padding: 0.15em 0.6em;
+  background-color: #e5e5e5;
+  color: #666;
+  font-size: 0.6em;
+  font-style: italic;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+.home-chat-entry__arrow {
+  flex: 0 0 0.8em;
+  width: 0.8em;
+  height: 0.8em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-chat-entry:hover {
+  background-color: var(--atlas-pine);
+  border-color: var(--atlas-pine);
+}
+
+.home-chat-entry:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}

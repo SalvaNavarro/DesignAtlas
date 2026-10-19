@@ -1,0 +1,43 @@
+.vscode/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.example
+node_modules/
+frontend/dist/
+.uv-cache/
+.uv-tmp/
+.uv-python/
+debug_log*
+local.sqlite3
+.pytest_cache/
+.pytest_tmp/
+.agents/
+.scratch/
+*.log
+
+# Local Azure preflight evidence and operator attestations
+shared/logs/azure_resources/
+
+# Task selection and imported test state are environment-specific.
+devtools/rag-tester.local.json
+shared/logs/rag-tester*
+
+# Private worker credentials, including local preparation copies.
+rag-worker.json
+
+# Draft assets folder
+shared/draft_assets/
+
+# Logs
+app.log
+# Isolated local Design Atlas runtime and frontend build
+.design-atlas/
+frontend/dist-demo/
+
+# Local runtime data and private workspace artifacts never belong in the demo source.
+shared/draft_assets/
+shared/logs/
+*.sqlite3
+.codex/

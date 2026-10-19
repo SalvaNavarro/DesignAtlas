@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --atlas-black: #000000;
+  --atlas-grey: #575756;
+  --atlas-body: #494949;
+  --atlas-white: #ffffff;
+  --atlas-off-white: #f2f2f2;
+  --atlas-green: #78b63f;
+  --atlas-green-medium: #adcf82;
+  --atlas-green-light: #d8e8c3;
+  --atlas-forest: #50544b;
+  --atlas-pine: #2c302a;
+  --atlas-font-screen: 'Open Sans', Arial, Helvetica, sans-serif;
+
+  --color-background: var(--atlas-white);
+  --color-surface-subtle: var(--atlas-off-white);
+  --color-text: var(--atlas-black);
+  --color-text-body: var(--atlas-body);
+  --color-text-muted: var(--atlas-grey);
+  --color-rule: #d8d8d8;
+  --color-accent: var(--atlas-green);
+  --font-sans: var(--atlas-font-screen);
+
+  color: var(--color-text-body);
+  background: var(--color-background);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.55;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--color-background);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  letter-spacing: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}

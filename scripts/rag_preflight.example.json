@@ -1,0 +1,10 @@
+{
+  "resource_id": "/subscriptions/REPLACE/resourceGroups/REPLACE/providers/Microsoft.Search/searchServices/REPLACE",
+  "index": "atlas-project-rag",
+  "confirmed_at": "REPLACE_WITH_CURRENT_UTC_ISO_TIMESTAMP",
+  "vs_benefit_eligible": false,
+  "spending_limit_enabled": false,
+  "no_billable_dependencies": false,
+  "approved_sample_data": false,
+  "query_admin_keys_separated": false
+}

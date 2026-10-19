@@ -1,0 +1,7 @@
+.rag-citation { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px; border: 1px solid var(--color-rule); border-radius: 6px; background: var(--atlas-white); color: var(--atlas-pine); text-decoration: none; overflow-wrap: anywhere; }
+.rag-citation:hover { border-color: var(--atlas-pine); }
+.rag-citation:focus-visible { outline: 2px solid var(--atlas-pine); outline-offset: 3px; }
+.rag-citation__title { font-size: 13px; font-weight: 600; line-height: 1.4; }
+.rag-citation__eyebrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 10px; color: var(--color-text-muted); }
+.rag-citation__arrow { margin-left: auto; color: var(--atlas-pine); font-size: 14px; }
+.rag-citation__excerpt { font-size: 13px; line-height: 1.65; white-space: pre-wrap; }

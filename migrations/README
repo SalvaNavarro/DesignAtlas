@@ -1,0 +1,3 @@
+Single-database migrations for DesignAtlas.
+
+Use Flask-Migrate/Alembic commands through the Makefile. Deployed databases are upgraded by scripts/remote_install.ps1 after a database backup and before the current release is switched.

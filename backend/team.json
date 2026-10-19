@@ -1,0 +1,17 @@
+{
+    "team_members": [
+        {
+            "name": "Salva",
+            "surname": "Navarro",
+            "background": [
+                "Architecture",
+                "Computer Science"
+            ],
+            "specialty": [
+                "Space Architecture", "Geometry"
+            ],
+            "portrait": "salva_navarro.jpg",
+            "active": true
+        }
+    ]
+}

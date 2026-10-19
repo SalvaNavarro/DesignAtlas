@@ -1,0 +1,38 @@
+{
+  "targetFolder": {
+    "development": "design-atlas-dev",
+    "production": "design-atlas"
+  },
+  "port": {
+    "development": 8024,
+    "production": 8023
+  },
+  "backupRetentionDays": {
+    "development": 5,
+    "production": 30
+  },
+  "files": [
+    "app.py",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "folders": [
+    "backend",
+    "frontend",
+    "scripts",
+    "migrations"
+  ],
+  "exclude": [
+    ".git",
+    ".venv",
+    ".env",
+    ".uv-cache",
+    ".uv-tmp",
+    ".uv-python",
+    "__pycache__",
+    "node_modules",
+    "devtools",
+    "debug_log.txt",
+    "debug_log_*.txt"
+  ]
+}

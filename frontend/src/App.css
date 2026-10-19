@@ -1,0 +1,32 @@
+#root {
+  min-height: 100svh;
+}
+
+.app-not-found {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 0 24px 96px;
+  text-align: left;
+}
+
+.app-not-found h1 {
+  margin: 0 0 24px;
+  color: var(--color-text);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.app-not-found a {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-not-found a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+}
