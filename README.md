@@ -43,6 +43,10 @@ The CMS is the core application; AI search builds on its published content model
 
 For implementation details, see the [RAG architecture walkthrough](docs/architecture/rag-walkthrough.md) and [architecture decisions](docs/adr/).
 
+## Development approach
+
+Development combines hands-on engineering with AI-assisted workflows for feature implementation, debugging, testing, and documentation, with changes reviewed and validated before integration.
+
 ## Run locally
 
 The supplied setup and launcher scripts target Windows and PowerShell. You need Git, Node.js with npm, GNU Make for the `make` commands, and [uv](https://github.com/astral-sh/uv) for the Python environment. The project requires Python 3.13 or newer; the backend setup script targets Python 3.13.
