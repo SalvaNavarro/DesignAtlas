@@ -3,7 +3,7 @@
 Design Atlas is a content management system (CMS) for architectural projects, with AI search over published content. This repository presents a de-branded version of a real application currently being developed as an internal tool. It brings content authoring, media management, draft review, and publication into one application, then helps visitors discover relevant work through natural-language questions and cited answers.
 
 ## Main menu and search
-Main main features a full screen grid with pagination, pulling content from a sqlite database. The search feature combines AI search (under development, only includes one sample article) and a fallback keyword search.
+Main menu features a full screen grid with pagination, pulling content from a sqlite database. The search feature combines AI search (under development, only includes one sample article) and a fallback keyword search.
 
 <p align="center">
   <img src="preview/preview01.gif" width="800">
